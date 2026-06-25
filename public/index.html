@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NutriChat — Asisten Gizi & Gaya Hidup Sehat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ===== HEADER ===== -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark">🌿</span>
+        <div>
+          <h1 class="brand-name">NutriChat</h1>
+          <p class="brand-tag">teman ngobrol soal gizi & kebiasaan sehat</p>
+        </div>
+      </div>
+      <button id="resetBtn" class="ghost-btn" title="Mulai percakapan baru">
+        Mulai ulang
+      </button>
+    </header>
+
+    <!-- ===== SIGNATURE PANEL: "NUTRITION FACTS" PETUNJUK PAKAI ===== -->
+    <section class="facts-panel" id="factsPanel">
+      <div class="facts-head">
+        <span class="facts-title">Petunjuk Pakai</span>
+        <button id="factsToggle" class="facts-toggle" aria-expanded="true">
+          sembunyikan
+        </button>
+      </div>
+
+      <div class="facts-body" id="factsBody">
+        <div class="facts-row">
+          <span class="facts-label">Gaya bicara</span>
+          <span class="facts-value">santai &amp; hangat, bukan bahasa medis kaku</span>
+        </div>
+        <div class="facts-row">
+          <span class="facts-label">Topik yang pas</span>
+          <span class="facts-value">nutrisi, pola makan, olahraga ringan, kebiasaan sehari-hari</span>
+        </div>
+        <div class="facts-row facts-row--input">
+          <span class="facts-label">Bisa kirim</span>
+          <div class="facts-chips">
+            <span class="chip">💬 teks</span>
+            <span class="chip">📷 foto makanan</span>
+            <span class="chip">📄 dokumen (PDF/TXT)</span>
+            <span class="chip">🎤 audio (cerita kebiasaanmu)</span>
+          </div>
+        </div>
+        <div class="facts-row facts-row--warning">
+          <span class="facts-icon">⚠</span>
+          <span>
+            NutriChat <strong>bukan pengganti dokter</strong>. Untuk gejala serius atau
+            hasil lab yang membingungkan, tetap konsultasikan ke tenaga medis ya.
+          </span>
+        </div>
+        <p class="facts-example">
+          Contoh prompt yang enak dijawab: <em>"Aku abis lari 5K, enaknya makan apa
+          biar recovery cepet?"</em> atau kirim foto makan siangmu lalu tanya
+          <em>"ini udah cukup seimbang belum?"</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== CHAT LOG ===== -->
+    <main class="chat-log" id="chatLog" aria-live="polite">
+      <div class="chat-empty" id="chatEmpty">
+        <span class="chat-empty-icon">🥗</span>
+        <p>Belum ada obrolan. Ceritain apa yang kamu makan hari ini, atau lampirkan
+          fotonya — aku bantu lihat dari sisi gizinya.</p>
+      </div>
+    </main>
+
+    <!-- ===== INPUT BAR ===== -->
+    <footer class="composer">
+      <div class="attachment-chip" id="attachmentChip" hidden>
+        <span id="attachmentIcon">📎</span>
+        <span id="attachmentName" class="attachment-name"></span>
+        <button id="attachmentRemove" type="button" aria-label="Hapus lampiran">✕</button>
+      </div>
+
+      <form id="composerForm" class="composer-form">
+        <div class="attach-group">
+          <button type="button" class="attach-btn" data-kind="image" title="Lampirkan foto">📷</button>
+          <button type="button" class="attach-btn" data-kind="document" title="Lampirkan dokumen">📄</button>
+          <button type="button" class="attach-btn" data-kind="audio" title="Lampirkan audio">🎤</button>
+        </div>
+
+        <textarea
+          id="promptInput"
+          class="prompt-input"
+          rows="1"
+          placeholder="Tulis pertanyaan soal makanan, gizi, atau kebiasaan sehatmu..."
+        ></textarea>
+
+        <button type="submit" id="sendBtn" class="send-btn">
+          <span class="send-label">Kirim</span>
+        </button>
+      </form>
+
+      <input type="file" id="fileInputImage" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" hidden />
+      <input type="file" id="fileInputDocument" accept="application/pdf,text/plain" hidden />
+      <input type="file" id="fileInputAudio" accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/ogg" hidden />
+
+      <p class="composer-hint" id="composerHint">
+        Tekan <kbd>Enter</kbd> untuk kirim, <kbd>Shift+Enter</kbd> untuk baris baru.
+      </p>
+    </footer>
+
+  </div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
